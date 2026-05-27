@@ -4,18 +4,104 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+      body{
+    font-family: Arial, sans-serif;
+    background-color: #dfe8f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container{
+    text-align: center;
+}
+
+h1{
+    margin-bottom: 20px;
+    font-size: 45px;
+    font-weight: bold;
+}
+
+form{
+    background-color: #f2f2f2;
+    padding: 50px;
+    border-radius: 5px;
+    width: 350px;
+    margin: auto;
+    text-align: left;
+}
+
+label{
+    font-size: 18px;
+    display: block;
+    margin-top: 15px;
+}
+
+input[type=text],
+input[type=password]{
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button{
+    width: 100%;
+    background-color: #4CAF50;
+    color: white;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+button:hover{
+    background-color: #45a049;
+}
+
+a{
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: purple;
+    font-size: 16px;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+    </style>
 </head>
 <body>
-    <h1>welcome to login page</h1>
+    
+    <br>
     <div>
+        <h1>welcome to login page</h1>
+        <form action="dashboard.html">
         <label for="username">Username:</label>
-        <input type="text" id="username" name="username">
+        <input type="text" id="username" name="username" required>
         <br>
         <label for="password">Password:</label>
-        <input type="password" id="password" name="password">
+        <input type="password" id="password" name="password" required>
         <br>
-        <button onclick="ValidateForm()">Login</button>
-        <a href ="register.html">Don't have an account? Register here</a>
+        <button  type="submit" onclick="">Login</button>
+        </form>
+        <a href ="register.html">Doesn't have an account? Register here</a>
     </div>
+    <script>
+        function ValidateForm(){
+            if(document.getElementById("username")!=" " && document.getElementById("password")!=0){
+                return 
+            }
+        }
+    </script>
 </body>
 </html>
