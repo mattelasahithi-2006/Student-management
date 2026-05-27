@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>Register as student</h1>
+        <form>
+            <label for="username">username :</label>
+            
+            <input type="text" id="username">
+            <br>
+            <label for="password" >password :</label>
+            
+            <input type="password" id="password">
+            <br>
+            <label for="conpwd">confirm password :</label>
+                
+            <input type="password" id="conpwd">
+            <br>
+            <button onclick="Validatefrom()">Register</button>
+        <br>
+            <a href="login.html">Already have an account? Login here</a>
+        </form>
+    </div>
+    <script>
+        function Validatefrom(){
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+            var conpwd = document.getElementById("conpwd").value;
+            if(username == "" || password == "" || conpwd == ""){
+                alert("All fields are required");
+                return false;
+            }
+            if(password != conpwd){
+                alert("password and confirm password should be same");
+                return false;
+            }
+            alert("registration successful");
+        }
+    </script>
+</body>
+</html>
