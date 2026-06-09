@@ -6,17 +6,43 @@
     <title>Document</title>
     <style>
         body{
-    font-family: Arial, sans-serif;
-    background-color: #dfe8f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
     margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #dfe8f5;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #333333;
+  text-align: center;
+}
+
+ul li {
+  display: inline-block;
+}
+
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #111111;
 }
 
 .container{
     text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 56px);
 }
 
 h1{
@@ -82,8 +108,17 @@ a:hover{
     </style>
 </head>
 <body>
-   
-    <form>
+    <nav>
+        <ul>
+        <li><a href="AddStudent.html">Add Student</a></li>
+       <li><a href="viewStudents.html">View Student</a></li>
+  
+        <li><a href="editStudent.html">update student</a></li> 
+        </ul>
+    </nav>
+    
+    <div class="container">
+    <form id="studentForm">
          <h1>Add Student</h1>
         <label for="name">Name:</label>
         <input type="text" id="name" name="name">
@@ -99,5 +134,76 @@ a:hover{
         <br>
         <button type="submit">Add Student</button>
     </form>
+    </div>
+    
+    <script>
+        // Initialize localStorage with default students if empty
+        function initializeStudents() {
+            if (!localStorage.getItem("students")) {
+                var defaultStudents = [
+                    { id: "101", name: "Rahul", branch: "CSE", cgpa: "8.7" },
+                    { id: "102", name: "Sneha", branch: "ECE", cgpa: "9.1" },
+                    { id: "103", name: "Arjun", branch: "MECH", cgpa: "8.3" },
+                    { id: "104", name: "Priya", branch: "IT", cgpa: "9.4" },
+                    { id: "105", name: "Kiran", branch: "CIVIL", cgpa: "7.9" }
+                ];
+                localStorage.setItem("students", JSON.stringify(defaultStudents));
+            }
+        }
+        
+        // Initialize on page load
+        initializeStudents();
+        
+        // Handle form submission
+        document.getElementById("studentForm").addEventListener("submit", function(event){
+            event.preventDefault();
+            
+            var name = document.getElementById("name").value.trim();
+            var id = document.getElementById("id").value.trim();
+            var branch = document.getElementById("Branch").value.trim();
+            var cgpa = document.getElementById("cgpa").value.trim();
+            
+            // Validation
+            if(name == "" || id == "" || branch == "" || cgpa == ""){
+                alert("All fields are required");
+                return false;
+            }
+            
+            if(isNaN(id)){
+                alert("ID must be a number");
+                return false;
+            }
+            
+            if(isNaN(cgpa) || cgpa < 0 || cgpa > 10){
+                alert("CGPA must be a number between 0 and 10");
+                return false;
+            }
+            
+            // Get existing students
+            var students = JSON.parse(localStorage.getItem("students")) || [];
+            
+            // Check if ID already exists
+            var idExists = students.some(student => student.id === id);
+            if(idExists){
+                alert("Student with this ID already exists");
+                return false;
+            }
+            
+            // Add new student
+            students.push({
+                id: id,
+                name: name,
+                branch: branch,
+                cgpa: cgpa
+            });
+            
+            // Save to localStorage
+            localStorage.setItem("students", JSON.stringify(students));
+            
+            alert("Student added successfully!");
+            // Clear form
+            document.getElementById("studentForm").reset();
+        });
+    </script>
 </body>
 </html>

@@ -3,23 +3,55 @@
 <head>
     <title>Edit Student</title>
     <style>
-       body{
-    font-family: Arial, sans-serif;
-    background-color: #dfe8f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+        body{
     margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #dfe8f5;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #333333;
+  text-align: center;
+}
+
+ul li {
+  display: inline-block;
+}
+
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #111111;
 }
 
 .container{
     text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 56px);
 }
 
 h1{
     margin-bottom: 20px;
     font-size: 45px;
+    font-weight: bold;
+}
+
+h2{
+    margin-top: 0;
+    font-size: 35px;
     font-weight: bold;
 }
 
@@ -79,22 +111,32 @@ a:hover{
     </style>
 </head>
 <body>
+    <nav>
+        <ul>
+        <li><a href="AddStudent.html">Add Student</a></li>
+       <li><a href="viewStudents.html">View Student</a></li>
+       
+        <li><a href="editStudent.html">update student</a></li> 
+        </ul>
+    </nav>
+
+    <div class="container">
 <div>
     <h2>Edit Student Details</h2>
 
-    <form action="viewStudents.html">
+    <form id="editForm">
 
         <label>Student ID:</label><br>
-        <input type="text" value="101"><br><br>
+        <input type="text" id="studentId" readonly><br><br>
 
         <label>Name:</label><br>
-        <input type="text" value="Rahul"><br><br>
+        <input type="text" id="name"><br><br>
 
         <label>Branch:</label><br>
-        <input type="text" value="CSE"><br><br>
+        <input type="text" id="branch"><br><br>
 
         <label>CGPA:</label><br>
-        <input type="text" value="8.7"><br><br>
+        <input type="text" id="cgpa"><br><br>
 
         <button type="submit">Update</button>
 
@@ -106,5 +148,78 @@ a:hover{
         <button>logout</button>
     </a>
 </div>
+    </div>
+
+    <script>
+        // Load student data when page loads
+        function loadStudentData() {
+            var studentId = sessionStorage.getItem("editStudentId");
+            
+            if (!studentId) {
+                alert("No student selected for editing");
+                window.location.href = "viewStudents.html";
+                return;
+            }
+            
+            var students = JSON.parse(localStorage.getItem("students")) || [];
+            var student = students.find(function(s) {
+                return s.id === studentId;
+            });
+            
+            if (student) {
+                document.getElementById("studentId").value = student.id;
+                document.getElementById("name").value = student.name;
+                document.getElementById("branch").value = student.branch;
+                document.getElementById("cgpa").value = student.cgpa;
+            } else {
+                alert("Student not found");
+                window.location.href = "viewStudents.html";
+            }
+        }
+        
+        // Handle form submission
+        document.getElementById("editForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            var studentId = document.getElementById("studentId").value;
+            var name = document.getElementById("name").value.trim();
+            var branch = document.getElementById("branch").value.trim();
+            var cgpa = document.getElementById("cgpa").value.trim();
+            
+            // Validation
+            if (name == "" || branch == "" || cgpa == "") {
+                alert("All fields are required");
+                return false;
+            }
+            
+            if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+                alert("CGPA must be a number between 0 and 10");
+                return false;
+            }
+            
+            // Get students from localStorage
+            var students = JSON.parse(localStorage.getItem("students")) || [];
+            
+            // Find and update the student
+            var studentIndex = students.findIndex(function(s) {
+                return s.id === studentId;
+            });
+            
+            if (studentIndex !== -1) {
+                students[studentIndex].name = name;
+                students[studentIndex].branch = branch;
+                students[studentIndex].cgpa = cgpa;
+                
+                // Save to localStorage
+                localStorage.setItem("students", JSON.stringify(students));
+                
+                alert("Student updated successfully!");
+            
+            }
+        });
+        
+        // Load data on page load
+        loadStudentData();
+    </script>
 </body>
 </html>

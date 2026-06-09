@@ -85,21 +85,45 @@ a:hover{
     <br>
     <div>
         <h1>welcome to login page</h1>
-        <form action="dashboard.html">
+        <form id="loginForm">
         <label for="username">Username:</label>
         <input type="text" id="username" name="username" required>
         <br>
         <label for="password">Password:</label>
         <input type="password" id="password" name="password" required>
         <br>
-        <button  type="submit" onclick="">Login</button>
+        <button type="submit" onclick="ValidateForm(event)">Login</button>
         </form>
         <a href ="register.html">Doesn't have an account? Register here</a>
     </div>
     <script>
-        function ValidateForm(){
-            if(document.getElementById("username")!=" " && document.getElementById("password")!=0){
-                return 
+        function ValidateForm(event){
+            event.preventDefault();
+            
+            var username = document.getElementById("username").value.trim();
+            var password = document.getElementById("password").value;
+            
+            // Validation checks
+            if(username == "" || password == ""){
+                alert("All fields are required");
+                return false;
+            }
+            
+            // Get users from localStorage
+            var users = JSON.parse(localStorage.getItem("users")) || [];
+            
+            // Check if user exists and password matches
+            var user = users.find(u => u.username === username && u.password === password);
+            
+            if(user){
+                // Store current logged-in user
+                localStorage.setItem("currentUser", username);
+                alert("Login successful!");
+                // Redirect to dashboard
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Invalid username or password. Please try again or register if you don't have an account.");
+                return false;
             }
         }
     </script>
