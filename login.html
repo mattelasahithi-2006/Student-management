@@ -3,129 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Student Login</title>
+
     <style>
-      body{
-    font-family: Arial, sans-serif;
-    background-color: #dfe8f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-}
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #dfe8f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
 
-.container{
-    text-align: center;
-}
+        .container{
+            text-align: center;
+        }
 
-h1{
-    margin-bottom: 20px;
-    font-size: 45px;
-    font-weight: bold;
-}
+        h1{
+            margin-bottom: 20px;
+            font-size: 40px;
+            font-weight: bold;
+        }
 
-form{
-    background-color: #f2f2f2;
-    padding: 50px;
-    border-radius: 5px;
-    width: 350px;
-    margin: auto;
-    text-align: left;
-}
+        form{
+            background-color: #f2f2f2;
+            padding: 50px;
+            border-radius: 5px;
+            width: 350px;
+            margin: auto;
+            text-align: left;
+        }
 
-label{
-    font-size: 18px;
-    display: block;
-    margin-top: 15px;
-}
+        label{
+            font-size: 18px;
+            display: block;
+            margin-top: 15px;
+        }
 
-input[type=text],
-input[type=password]{
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;
-}
+        input[type=email],
+        input[type=password]{
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
 
-button{
-    width: 100%;
-    background-color: #4CAF50;
-    color: white;
-    padding: 14px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 18px;
-}
+        button{
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+        }
 
-button:hover{
-    background-color: #45a049;
-}
+        button:hover{
+            background-color: #45a049;
+        }
 
-a{
-    display: block;
-    margin-top: 20px;
-    text-align: center;
-    text-decoration: none;
-    color: purple;
-    font-size: 16px;
-}
+        a{
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: purple;
+            font-size: 16px;
+        }
 
-a:hover{
-    text-decoration: underline;
-}
+        a:hover{
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
-    
-    <br>
-    <div>
-        <h1>welcome to login page</h1>
-        <form id="loginForm">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required>
-        <br>
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
-        <br>
-        <button type="submit" onclick="ValidateForm(event)">Login</button>
-        </form>
-        <a href ="register.html">Doesn't have an account? Register here</a>
-    </div>
-    <script>
-        function ValidateForm(event){
-            event.preventDefault();
-            
-            var username = document.getElementById("username").value.trim();
-            var password = document.getElementById("password").value;
-            
-            // Validation checks
-            if(username == "" || password == ""){
-                alert("All fields are required");
-                return false;
-            }
-            
-            // Get users from localStorage
-            var users = JSON.parse(localStorage.getItem("users")) || [];
-            
-            // Check if user exists and password matches
-            var user = users.find(u => u.username === username && u.password === password);
-            
-            if(user){
-                // Store current logged-in user
-                localStorage.setItem("currentUser", username);
-                alert("Login successful!");
-                // Redirect to dashboard
-                window.location.href = "dashboard.html";
-            } else {
-                alert("Invalid username or password. Please try again or register if you don't have an account.");
-                return false;
-            }
-        }
-    </script>
+
+<div class="container">
+
+    <h1>Welcome to Login Page</h1>
+
+    <form id="loginForm">
+
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter Email"
+            required>
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+            required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <a href="register.html">Don't have an account? Register here</a>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+
+    if(email === "" || password === ""){
+        alert("All fields are required");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let user = users.find(function(u){
+        return u.email === email && u.password === password;
+    });
+
+    if(user){
+
+        localStorage.setItem(
+            "currentUser",
+            JSON.stringify(user)
+        );
+
+        alert("Login Successful!");
+
+        window.location.href = "dashboard.html";
+
+    }
+    else{
+
+        alert("Invalid Email or Password");
+
+    }
+
+});
+
+</script>
+
 </body>
 </html>

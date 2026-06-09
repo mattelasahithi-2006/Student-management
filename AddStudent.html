@@ -136,74 +136,49 @@ a:hover{
     </form>
     </div>
     
-    <script>
-        // Initialize localStorage with default students if empty
-        function initializeStudents() {
-            if (!localStorage.getItem("students")) {
-                var defaultStudents = [
-                    { id: "101", name: "Rahul", branch: "CSE", cgpa: "8.7" },
-                    { id: "102", name: "Sneha", branch: "ECE", cgpa: "9.1" },
-                    { id: "103", name: "Arjun", branch: "MECH", cgpa: "8.3" },
-                    { id: "104", name: "Priya", branch: "IT", cgpa: "9.4" },
-                    { id: "105", name: "Kiran", branch: "CIVIL", cgpa: "7.9" }
-                ];
-                localStorage.setItem("students", JSON.stringify(defaultStudents));
-            }
-        }
-        
-        // Initialize on page load
-        initializeStudents();
-        
-        // Handle form submission
-        document.getElementById("studentForm").addEventListener("submit", function(event){
-            event.preventDefault();
-            
-            var name = document.getElementById("name").value.trim();
-            var id = document.getElementById("id").value.trim();
-            var branch = document.getElementById("Branch").value.trim();
-            var cgpa = document.getElementById("cgpa").value.trim();
-            
-            // Validation
-            if(name == "" || id == "" || branch == "" || cgpa == ""){
-                alert("All fields are required");
-                return false;
-            }
-            
-            if(isNaN(id)){
-                alert("ID must be a number");
-                return false;
-            }
-            
-            if(isNaN(cgpa) || cgpa < 0 || cgpa > 10){
-                alert("CGPA must be a number between 0 and 10");
-                return false;
-            }
-            
-            // Get existing students
-            var students = JSON.parse(localStorage.getItem("students")) || [];
-            
-            // Check if ID already exists
-            var idExists = students.some(student => student.id === id);
-            if(idExists){
-                alert("Student with this ID already exists");
-                return false;
-            }
-            
-            // Add new student
-            students.push({
-                id: id,
-                name: name,
-                branch: branch,
-                cgpa: cgpa
-            });
-            
-            // Save to localStorage
-            localStorage.setItem("students", JSON.stringify(students));
-            
-            alert("Student added successfully!");
-            // Clear form
-            document.getElementById("studentForm").reset();
-        });
-    </script>
+    <script>document.getElementById("studentForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let id = document.getElementById("id").value.trim();
+    let branch = document.getElementById("Branch").value.trim();
+    let cgpa = document.getElementById("cgpa").value.trim();
+
+    if (name === "" || id === "" || branch === "" || cgpa === "") {
+        alert("All fields are required");
+        return;
+    }
+
+    if (isNaN(id)) {
+        alert("ID must be numeric");
+        return;
+    }
+
+    if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+        alert("CGPA must be between 0 and 10");
+        return;
+    }
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    let exists = students.some(student => student.id === id);
+
+    if (exists) {
+        alert("Student ID already exists");
+        return;
+    }
+
+    students.push({
+        id: id,
+        name: name,
+        branch: branch,
+        cgpa: cgpa
+    });
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Student added successfully");
+    document.getElementById("studentForm").reset();
+});</script>
 </body>
 </html>
