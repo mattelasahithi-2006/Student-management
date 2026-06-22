@@ -92,11 +92,11 @@ a{
             placeholder="Enter Email"
             required>
 
-        <label for="rollno">Roll Number</label>
+        <label for="name">Name</label>
         <input
             type="text"
-            id="rollno"
-            placeholder="Enter Roll Number"
+            id="name"
+            placeholder="Enter Name"
             required>
 
         <label for="password">Password</label>
@@ -123,16 +123,17 @@ a{
 
 <script>
 
-document.getElementById("registerForm").addEventListener("submit", function(event){
+
+
+    document.getElementById("registerForm").addEventListener("submit", async function(event){
 
     event.preventDefault();
 
     let email = document.getElementById("email").value.trim();
-    let rollno = document.getElementById("rollno").value.trim();
+    let name = document.getElementById("name").value.trim();
     let password = document.getElementById("password").value;
     let conpwd = document.getElementById("conpwd").value;
 
-    // Email Validation
     let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if(!emailPattern.test(email)){
@@ -140,53 +141,60 @@ document.getElementById("registerForm").addEventListener("submit", function(even
         return;
     }
 
-    // Roll Number Validation (6-10 digits)
-    let rollPattern = /^[0-9]{6,10}$/;
+   let passwordPattern =
+/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
-    if(!rollPattern.test(rollno)){
-        alert("Roll Number must contain 6 to 10 digits");
-        return;
-    }
+if(!passwordPattern.test(password)){
+    alert(
+        "Password must contain:\n" +
+        "- At least 8 characters\n" +
+        "- One uppercase letter\n" +
+        "- One lowercase letter\n" +
+        "- One number\n" +
+        "- One special character (@$!%*?&)"
+    );
+    return;
+}
 
-    // Password length
+   
+
     if(password.length < 4){
         alert("Password must be at least 4 characters");
         return;
     }
 
-    // Password match
     if(password !== conpwd){
         alert("Passwords do not match");
         return;
     }
 
-    let users = JSON.parse(localStorage.getItem("users")) || [];
-
-    let exists = users.some(user =>
-        user.email === email ||
-        user.rollno === rollno
-    );
-
-    if(exists){
-        alert("Email or Roll Number already registered");
-        return;
-    }
-
-    users.push({
+    const user = {
         email: email,
-        rollno: rollno,
+        name: name,
         password: password
-    });
+    };
 
-    localStorage.setItem("users", JSON.stringify(users));
+    try {
 
-    alert("Registration Successful");
+        const response = await fetch("http://localhost:8080/users", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(user)
+        });
 
-    document.getElementById("registerForm").reset();
+        if(response.ok){
+            alert("Registration Successful");
+            window.location.href = "login.html";
+        } else {
+            alert("Registration Failed");
+        }
 
-    setTimeout(function(){
-        window.location.href = "login.html";
-    }, 1000);
+    } catch(error) {
+        console.error(error);
+        alert("Server Error");
+    }
 
 });
 </script>
