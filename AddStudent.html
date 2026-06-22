@@ -137,49 +137,71 @@ a:hover{
     </form>
     </div>
     
-    <script>document.getElementById("studentForm").addEventListener("submit", function(event) {
+    <script>
+
+document.getElementById("studentForm").addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     let name = document.getElementById("name").value.trim();
-    let id = document.getElementById("id").value.trim();
+    let rollNo = document.getElementById("id").value.trim();
     let branch = document.getElementById("Branch").value.trim();
     let cgpa = document.getElementById("cgpa").value.trim();
 
-    if (name === "" || id === "" || branch === "" || cgpa === "") {
+    if(name === "" || rollNo === "" || branch === "" || cgpa === ""){
         alert("All fields are required");
         return;
     }
 
-    if (isNaN(id)) {
-        alert("ID must be numeric");
-        return;
-    }
-
-    if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+    if(isNaN(cgpa) || cgpa < 0 || cgpa > 10){
         alert("CGPA must be between 0 and 10");
         return;
     }
 
-    let students = JSON.parse(localStorage.getItem("students")) || [];
-
-    let exists = students.some(student => student.id === id);
-
-    if (exists) {
-        alert("Student ID already exists");
-        return;
-    }
-
-    students.push({
-        id: id,
+    const student = {
+        rollNo: rollNo,
         name: name,
         branch: branch,
-        cgpa: cgpa
-    });
+        cgpa: parseFloat(cgpa)
+    };
 
-    localStorage.setItem("students", JSON.stringify(students));
+    try {
 
-    alert("Student added successfully");
-    document.getElementById("studentForm").reset();
-});</script>
+        const response = await fetch("http://localhost:8080/students", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(student)
+
+        });
+
+        if(response.ok){
+
+            alert("Student Added Successfully");
+
+            document.getElementById("studentForm").reset();
+
+        } else {
+
+            const errorText = await response.text();
+
+            alert("Failed to Add Student\n" + errorText);
+        }
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert("Server Error");
+    }
+
+});
+
+</script>
 </body>
 </html>

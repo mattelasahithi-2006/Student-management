@@ -113,68 +113,110 @@
             </tr>
         </table>
     </div>
+<script>
 
-    <script>
-        // Delete student from localStorage and refresh table
-        function deleteStudent(studentId) {
-            if(confirm("Are you sure you want to delete this student?")) {
-                var students = JSON.parse(localStorage.getItem("students")) || [];
-                
-                // Filter out the student with matching ID
-                students = students.filter(function(student) {
-                    return student.id !== studentId;
-                });
-                
-                // Update localStorage
-                localStorage.setItem("students", JSON.stringify(students));
-                
-                // Reload the table
-                loadStudents();
-                alert("Student deleted successfully!");
+async function loadStudents() {
+
+    const table = document.getElementById("studentTable");
+
+    while(table.rows.length > 1){
+        table.deleteRow(1);
+    }
+
+    try {
+
+        const response = await fetch("http://localhost:8080/students");
+
+        const students = await response.json();
+
+        students.forEach(student => {
+
+            const row = table.insertRow();
+
+            row.insertCell(0).textContent = student.rollNo;
+            row.insertCell(1).textContent = student.name;
+            row.insertCell(2).textContent = student.branch;
+            row.insertCell(3).textContent = student.cgpa;
+
+            // Edit Button
+            const editCell = row.insertCell(4);
+
+            const editButton = document.createElement("button");
+
+            editButton.textContent = "Edit";
+
+            editButton.onclick = function() {
+
+                sessionStorage.setItem(
+                    "editRollNo",
+                    student.rollNo
+                );
+
+                window.location.href = "editStudent.html";
+            };
+
+            editCell.appendChild(editButton);
+
+            // Delete Button
+            const deleteCell = row.insertCell(5);
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+
+            deleteButton.onclick = function() {
+                deleteStudent(student.rollNo);
+            };
+
+            deleteCell.appendChild(deleteButton);
+
+        });
+
+    }
+    catch(error){
+        console.error(error);
+        alert("Unable to load students");
+    }
+}
+
+
+async function deleteStudent(rollNo) {
+
+    if(!confirm("Are you sure you want to delete this student?")){
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `http://localhost:8080/students/${rollNo}`,
+            {
+                method: "DELETE"
             }
+        );
+
+        if(response.ok){
+
+            alert("Student Deleted Successfully");
+
+            loadStudents();
+
+        } else {
+
+            alert("Delete Failed");
         }
 
-        // Load and display students from localStorage
-        function loadStudents() {
-            var table = document.getElementById("studentTable");
-            var students = JSON.parse(localStorage.getItem("students")) || [];
-            
-            // Clear table except header
-            while (table.rows.length > 1) {
-                table.deleteRow(1);
-            }
-            
-            // Add students to table
-            students.forEach(function(student) {
-                var row = table.insertRow();
-                row.insertCell(0).textContent = student.id;
-                row.insertCell(1).textContent = student.name;
-                row.insertCell(2).textContent = student.branch;
-                row.insertCell(3).textContent = student.cgpa;
-                
-                var editCell = row.insertCell(4);
-                var editButton = document.createElement("button");
-                editButton.textContent = "Edit";
-                editButton.onclick = function() {
-                    sessionStorage.setItem("editStudentId", student.id);
-                    window.location.href = "editStudent.html";
-                    return false;
-                };
-                editCell.appendChild(editButton);
-                
-                var deleteCell = row.insertCell(5);
-                var deleteButton = document.createElement("button");
-                deleteButton.textContent = "Delete";
-                deleteButton.onclick = function() {
-                    deleteStudent(student.id);
-                    return false;
-                };
-                deleteCell.appendChild(deleteButton);
-            });
-        }
+    }
+    catch(error){
+        console.error(error);
+        alert("Server Error");
+    }
+}
 
-        // Initialize and load on page load
-        loadStudents();
-    </script>
+loadStudents();
+
+</script>
+        
 </body>
 </html>
+so now similarly i to add want entity student and attributes roll no as primary key ,name,branch CGPA
