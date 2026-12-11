@@ -3,173 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Login</title>
-
-    <style>
-        body{
-            font-family: Arial, sans-serif;
-            background-color: #dfe8f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-
-        .container{
-            text-align: center;
-        }
-
-        h1{
-            margin-bottom: 20px;
-            font-size: 40px;
-            font-weight: bold;
-        }
-
-        form{
-            background-color: #f2f2f2;
-            padding: 50px;
-            border-radius: 5px;
-            width: 350px;
-            margin: auto;
-            text-align: left;
-        }
-
-        label{
-            font-size: 18px;
-            display: block;
-            margin-top: 15px;
-        }
-
-        input[type=email],
-        input[type=password]{
-            width: 100%;
-            padding: 12px;
-            margin-top: 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-
-        button{
-            width: 100%;
-            background-color: #4CAF50;
-            color: white;
-            padding: 14px;
-            margin-top: 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 18px;
-        }
-
-        button:hover{
-            background-color: #45a049;
-        }
-
-        a{
-            display: block;
-            margin-top: 20px;
-            text-align: center;
-            text-decoration: none;
-            color: purple;
-            font-size: 16px;
-        }
-
-        a:hover{
-            text-decoration: underline;
-        }
-    </style>
+    <title>Demo Login | Student Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
 </head>
 <body>
-
-<div class="container">
-
-    <h1>Welcome to Login Page</h1>
-
-    <form id="loginForm">
-
-        <label for="email">Email</label>
-        <input
-            type="email"
-            id="email"
-            placeholder="Enter Email"
-            required>
-
-        <label for="password">Password</label>
-        <input
-            type="password"
-            id="password"
-            placeholder="Enter Password"
-            required>
-
-        <button type="submit">Login</button>
-
-    </form>
-
-    <a href="register.html">Don't have an account? Register here</a>
-
-</div>
-
-<script>
-
-document.getElementById("loginForm").addEventListener("submit", async function(event){
-
-    event.preventDefault();
-
-    let email = document.getElementById("email").value.trim();
-    let password = document.getElementById("password").value;
-
-    if(email === "" || password === ""){
-        alert("All fields are required");
-        return;
-    }
-
-    const user = {
-        email: email,
-        password: password
-    };
-
-    try {
-
-        const response = await fetch("http://localhost:8080/users/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(user)
-        });
-
-        if(response.ok){
-
-            const loggedInUser = await response.json();
-
-            localStorage.setItem(
-                "currentUser",
-                JSON.stringify(loggedInUser)
-            );
-
-            alert("Login Successful!");
-
-            window.location.href = "dashboard.html";
-
-        }
-        else{
-
-            alert("Invalid Email or Password");
-
-        }
-
-    } catch(error){
-
-        console.error(error);
-        alert("Server Error");
-
-    }
-
-});
-
-</script>
-
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">Student Manager</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="register.html">Create profile</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="card form-card">
+            <h1>Enter the demo</h1>
+            <p class="notice">This is a local demo profile, not secure authentication. No password is requested or stored.</p>
+            <form id="loginForm">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="actions">
+                    <button class="button" type="submit">Continue</button>
+                    <a href="register.html">Create a demo profile</a>
+                </div>
+            </form>
+            <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+        </section>
+    </main>
 </body>
 </html>
