@@ -1,203 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Registration</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family: Arial, sans-serif;
-    background-color:#e6f0ff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
-}
-
-.container{
-    width:100%;
-    max-width:500px;
-}
-
-h1{
-    text-align:center;
-    margin-bottom:20px;
-}
-
-form{
-    background:#f2f2f2;
-    padding:40px;
-    border-radius:8px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
-}
-
-label{
-    display:block;
-    margin-top:15px;
-    margin-bottom:5px;
-    font-weight:bold;
-}
-
-input{
-    width:100%;
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:4px;
-    font-size:16px;
-}
-
-button{
-    width:100%;
-    margin-top:20px;
-    padding:12px;
-    background-color:#4CAF50;
-    color:white;
-    border:none;
-    border-radius:4px;
-    cursor:pointer;
-    font-size:16px;
-}
-
-button:hover{
-    background-color:#45a049;
-}
-
-a{
-    display:block;
-    text-align:center;
-    margin-top:15px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Demo Profile | Student Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
 </head>
-
 <body>
-
-<div class="container">
-
-    <h1>Register as Student</h1>
-
-    <form id="registerForm">
-
-        <label for="email">Email</label>
-        <input
-            type="email"
-            id="email"
-            placeholder="Enter Email"
-            required>
-
-        <label for="name">Name</label>
-        <input
-            type="text"
-            id="name"
-            placeholder="Enter Name"
-            required>
-
-        <label for="password">Password</label>
-        <input
-            type="password"
-            id="password"
-            placeholder="Enter Password"
-            required>
-
-        <label for="conpwd">Confirm Password</label>
-        <input
-            type="password"
-            id="conpwd"
-            placeholder="Confirm Password"
-            required>
-
-        <button type="submit">Register</button>
-
-        <a href="login.html">Already have an account? Login here</a>
-
-    </form>
-
-</div>
-
-<script>
-
-
-
-    document.getElementById("registerForm").addEventListener("submit", async function(event){
-
-    event.preventDefault();
-
-    let email = document.getElementById("email").value.trim();
-    let name = document.getElementById("name").value.trim();
-    let password = document.getElementById("password").value;
-    let conpwd = document.getElementById("conpwd").value;
-
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if(!emailPattern.test(email)){
-        alert("Enter a valid email address");
-        return;
-    }
-
-   let passwordPattern =
-/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-
-if(!passwordPattern.test(password)){
-    alert(
-        "Password must contain:\n" +
-        "- At least 8 characters\n" +
-        "- One uppercase letter\n" +
-        "- One lowercase letter\n" +
-        "- One number\n" +
-        "- One special character (@$!%*?&)"
-    );
-    return;
-}
-
-   
-
-    if(password.length < 4){
-        alert("Password must be at least 4 characters");
-        return;
-    }
-
-    if(password !== conpwd){
-        alert("Passwords do not match");
-        return;
-    }
-
-    const user = {
-        email: email,
-        name: name,
-        password: password
-    };
-
-    try {
-
-        const response = await fetch("http://localhost:8080/users", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(user)
-        });
-
-        if(response.ok){
-            alert("Registration Successful");
-            window.location.href = "login.html";
-        } else {
-            alert("Registration Failed");
-        }
-
-    } catch(error) {
-        console.error(error);
-        alert("Server Error");
-    }
-
-});
-</script>
-
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">Student Manager</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="login.html">Demo login</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="card form-card">
+            <h1>Create a demo profile</h1>
+            <p class="notice">The name and email are saved in this browser to personalize the demo. This does not create a secure account; do not enter sensitive information.</p>
+            <form id="registerForm">
+                <div class="form-grid">
+                    <div class="field full-width">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" autocomplete="name" required>
+                    </div>
+                    <div class="field full-width">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="button" type="submit">Save demo profile</button>
+                    <a href="login.html">Already have a profile? Continue</a>
+                </div>
+            </form>
+            <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+        </section>
+    </main>
 </body>
 </html>
